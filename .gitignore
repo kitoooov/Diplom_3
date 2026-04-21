@@ -1,0 +1,16 @@
+# Maven build output
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.mvn
+
+# OS
+.DS_Store
+
+#
+!target/allure-results/
+#
+allure-report/
