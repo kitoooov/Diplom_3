@@ -28,4 +28,7 @@ public class UserApi {
                 .header("Authorization", accessToken)
                 .delete("/api/auth/user");
     }
+
+    public void deleteUser(String accessToken) {
+    }
 }

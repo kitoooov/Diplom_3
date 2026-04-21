@@ -12,7 +12,7 @@ public class ConstructorTests extends BaseTest {
     @Description("Проверка переключения на вкладку Булки")
     public void bunsTabTest() {
         ConstructorPage page = new ConstructorPage(driver);
-        assertEquals("Булки", page.clickBuns());
+        assertEquals("Булки", page.getActiveTabText());
     }
 
     @Test

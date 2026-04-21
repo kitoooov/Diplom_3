@@ -21,21 +21,19 @@ public class ConstructorPage {
         this.driver = driver;
     }
 
-    private String getActiveTabText() {
+    public String getActiveTabText() {
         return driver.findElement(activeTab).getText();
     }
 
     @Step("Переключение на вкладку Булки")
     public String clickBuns() {
-        if (getActiveTabText().equals("Булки")) {
-            new WebDriverWait(driver, Duration.ofSeconds(5))
-                    .until(ExpectedConditions.elementToBeClickable(saucesTab))
-                    .click();
-        }
+
+        driver.findElement(bunsTab).click();
 
         new WebDriverWait(driver, Duration.ofSeconds(5))
-                .until(ExpectedConditions.elementToBeClickable(bunsTab))
-                .click();
+                .until(ExpectedConditions.textToBePresentInElementLocated(
+                        activeTab, "Булки"
+                ));
 
         return getActiveTabText();
     }

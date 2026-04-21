@@ -6,8 +6,8 @@ import pages.LoginPage;
 import pages.MainPage;
 import pages.RegisterPage;
 import util.UserGenerator;
-
-
+import org.junit.After;
+import api.UserApi;
 import static org.junit.Assert.assertTrue;
 
 public class RegisterTests extends BaseTest {
@@ -58,5 +58,12 @@ public class RegisterTests extends BaseTest {
         );
 
         assertTrue(registerPage.isPasswordErrorDisplayed());
+    }
+
+    @After
+    public void tearDown() {
+        if (accessToken != null) {
+            userApi.deleteUser(accessToken);
+        }
     }
 }
